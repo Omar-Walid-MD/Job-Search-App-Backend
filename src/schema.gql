@@ -1,0 +1,55 @@
+# ------------------------------------------------------
+# THIS FILE WAS AUTOMATICALLY GENERATED (DO NOT MODIFY)
+# ------------------------------------------------------
+
+type OneUserResponse {
+  _id: ID!
+  firstName: String!
+  lastName: String!
+  username: String!
+  email: String!
+  mobileNumber: String!
+  DOB: DateTime!
+  gender: String!
+  provider: String!
+  role: String!
+  profilePic: String
+  coverPic: String
+  isConfirmed: Boolean
+  bannedAt: DateTime
+  deletedAt: DateTime
+  updatedBy: ID
+}
+
+"""
+A date-time string at UTC, such as 2019-12-03T09:54:33Z, compliant with the date-time format.
+"""
+scalar DateTime
+
+type OneCompanyResponse {
+  _id: ID!
+  companyName: String!
+  companyEmail: String!
+  description: String!
+  address: String!
+  industry: String!
+  createdBy: OneUserResponse!
+  logo: String
+  coverPic: String
+  legalAttachment: String!
+  numberOfEmployees: Float!
+  HR: [OneUserResponse!]
+  approvedByAdmin: Boolean
+  bannedAt: DateTime
+  deletedAt: DateTime
+}
+
+type AllDataResponse {
+  users: [OneUserResponse!]!
+  companies: [OneCompanyResponse!]!
+}
+
+type Query {
+  sayHello: String!
+  getAllData: AllDataResponse!
+}
